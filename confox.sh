@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
 : "${UTSA_VPN_ADDR:="vpn.utsa.edu"}"
-: "${FOX_IPS:=("10.100.240.201" "10.100.240.202" "10.100.240.203" "10.100.240.204")}"
-: "${TIMEOUT:=5}"
+: "${FOX_IPS="10.100.240.201,10.100.240.202,10.100.240.203,10.100.240.204"}"
+: "${TIMEOUT:=3}"
 
 usage() {
   echo "Usage: confox [options]"
@@ -13,7 +13,7 @@ usage() {
   echo "  -u <FOX_USER>       Define the username to use when connecting to the servers"
   echo "  -a <UTSA_VPN_ADDR>  Define the ip or url to use when connecting with openconnect (default vpn.utsa.edu)"
   echo "  -s <FOX_IPS>        Define the ips to use for fox servers (comma separated)"
-  echo "  -t <TIMEOUT>        Define the timeout for server ping checks (default: 5)"
+  echo "  -t <TIMEOUT>        Define the timeout for server ping checks (default: 3)"
   echo ""
   echo "Environment variables:"
   echo "  FOX_USER            Default user to use for authentication"
@@ -49,7 +49,7 @@ while getopts ":hu:a:s:t:" opt; do
 done
 
 if [ -z "$FOX_USER" ]; then
-  echo "No username found"
+  echo "FOX_USER not defined!" >&2
   usage
   exit 1
 fi
@@ -62,13 +62,14 @@ else
 fi
 
 if ! grep -q "tun" /proc/net/dev; then
-  echo "Unable to connect to vpn!"
+  echo "Unable to connect to vpn!" >&2
   exit 1
 fi
 
 FOX_SERVER=""
 
-for SERVER in "${FOX_IPS[@]}"; do
+IFS=","
+for SERVER in $FOX_IPS; do
   echo "trying $SERVER ..."
   if timeout "$TIMEOUT" bash -c "true < /dev/tcp/$SERVER/22" 2>/dev/null; then
     echo "SUCCESS!"
@@ -80,7 +81,7 @@ for SERVER in "${FOX_IPS[@]}"; do
 done
 
 if [ -z "$FOX_SERVER" ]; then
-  echo "No fox server could be contacted"
+  echo "No fox server could be contacted!" >&2
   exit 1
 fi
 
