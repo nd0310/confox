@@ -5,12 +5,12 @@ Simple script that automatically connects you to the utsa fox servers
 ## Installation
 
 1. Download deps (see **Dependencies** section)
-  - Debian / Ubuntu: `sudo apt install gp-saml-gui`
+  - Debian / Ubuntu: `$ sudo apt install gp-saml-gui`
 2. define AT LEAST the `FOX_USER` environment variable
   - you can make it permanent by adding `export FOX_USER=<abc123>` somewhere in your `~/.bashrc`
-3. run `sudo cp ./confox.sh /usr/bin/confox`
-  - alternatively `sudo ln -s ./confox.sh /usr/bin/confox` if you want to symlink it
-4. run `sudo chmod +x /usr/bin/confox`
+3. run `$ sudo cp ./confox.sh /usr/bin/confox`
+  - alternatively `$ sudo ln -s ./confox.sh /usr/bin/confox` if you want to symlink it
+4. run `$ sudo chmod +x /usr/bin/confox`
 5. run `$ confox`
 
 
@@ -33,7 +33,7 @@ Simple script that automatically connects you to the utsa fox servers
 
 ### Full listing
 
-### Coreutils
+#### Coreutils
 - bash
 - grep
 - echo
@@ -42,7 +42,7 @@ Simple script that automatically connects you to the utsa fox servers
 - `ssh`: from **OpenSSH**
 - `sudo`: from **sudo**
 
-### Non-Standard (does not come installed but probably in your package manager)
+#### Non-Standard (does not come installed but probably in your package manager)
 - `gp-saml-gui`
   - can also be obtained from `https://github.com/dlenski/gp-saml-gui`
 
@@ -63,4 +63,3 @@ Environment variables:
   UTSA_VPN_ADDR       Default vpn address to use when authenticating with openconnect
   FOX_IPS             Default server ips to use with ssh
 ```
-## Installation
